@@ -6,17 +6,8 @@ use RedSky\Framework\Foundation\Application;
 use RedSky\Framework\Routing\Router;
 use RedSky\Framework\Routing\Route;
 use RedSky\Framework\Config\Repository;
-use RedSky\Framework\Support\Env;
 use RedSky\Framework\Database\Connection\Connection;
 use RedSky\Framework\Database\Model;
-
-/*
-|--------------------------------------------------------------------------
-| Load .env
-|--------------------------------------------------------------------------
-*/
-
-Env::load(dirname(__DIR__) . '/.env');
 
 /*
 |--------------------------------------------------------------------------
