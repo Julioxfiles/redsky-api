@@ -2,7 +2,7 @@
 
 use RedSky\Framework\Routing\Route;
 use RedSky\Framework\Http\Response;
-use App\Http\Controllers\EBibleController;
+use App\Http\Controllers\RentalCustomersController;
 
 /*
 |--------------------------------------------------------------------------
@@ -37,8 +37,6 @@ Route::get('/prueba123456', function () {
     return 'FUNCIONA';
 });
 
-Route::get('/ebible/{book}/{chapter}', [EBibleController::class, 'show']);
-
 Route::get('/test-env', function () {
     return response()->json([
         'app_env' => env('APP_ENV', 'not-defined'),
@@ -67,3 +65,13 @@ Route::get('/test-request-instance', function () {
         'path' => $first->path(),
     ]);
 });
+
+
+// Rental Customers API routes
+Route::get('/rental-customers', [RentalCustomersController::class, 'index']);
+//Route::post('/rental-customers', [RentalCustomersController::class, 'store']);
+//Route::get('/rental-customers/{id}', [RentalCustomersController::class, 'show']);
+//Route::put('/rental-customers/{id}', [RentalCustomersController::class, 'update']);
+//Route::delete('/rental-customers/{id}', [RentalCustomersController::class, 'destroy']);
+
+//Route::resource('rental-customers', RentalCustomersController::class);

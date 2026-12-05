@@ -53,6 +53,22 @@ $container->singleton('config', fn () => new Repository($config));
 
 /*
 |--------------------------------------------------------------------------
+| JwtService
+|--------------------------------------------------------------------------
+*/
+$container->singleton(
+    \RedSky\Framework\Security\Jwt\JwtService::class,
+    function ($container) {
+        $config = $container->make('config');
+
+        return new \RedSky\Framework\Security\Jwt\JwtService(
+            $config->get('jwt', [])
+        );
+    }
+);
+
+/*
+|--------------------------------------------------------------------------
 | Database
 |--------------------------------------------------------------------------
 */
